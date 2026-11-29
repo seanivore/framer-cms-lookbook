@@ -1,39 +1,40 @@
-# August.Style - Fashion Design & AI Integration
+# Framer CMS Archive
 
-## Project Overview
-This project showcases an innovative approach to fashion design that seamlessly combines AI technology, character-driven narratives, and art history influences. The website serves as both a digital showcase and interactive platform for exploring these unique fashion concepts.
+A static copy of a Framer CMS site, the last batch of a one-person generative content pipeline. It was saved as HTML in March 2025 and is live at [ai-generated-content.august.style](https://ai-generated-content.august.style/).
 
-## Technical Implementation
-- **Static Site Architecture**: Built with optimized HTML, CSS, and JavaScript for fast loading and smooth user experience
-- **Responsive Design**: Fully adaptive layout that maintains visual integrity across all device sizes
-- **Custom Image Gallery**: Interactive lookbook featuring dynamic image transitions
-- **Art History Integration**: Curated sections highlighting connections between fashion collections and art historical references
+## What It Was
 
-## Conceptual Framework
-The project employs a sophisticated three-layer framework:
-1. **Life Story**: Biographical elements that inform design direction
-2. **Character Development**: Persona-driven fashion narratives  
-3. **Visual Style Integration**: Artistic influences translated into wearable designs
+  - One Framer CMS site published three kinds of generated content: the A.S.Daily briefing articles, a fashion lookbook, and the art print shop.
+  - One reusable Framer component read a Notion database to fill all three.
+  - The briefings went with A.S.Daily Polytechnic Briefings, an AI-researched science podcast.
 
-## AI Integration
-AI technology enhances both the design process and user experience:
-- Personalized style guidance based on user preferences
-- Sustainable consumption models through intelligent curation
-- Design exploration tools that blend narrative elements with visual aesthetics
+## What's Here
 
-## Development Challenges & Solutions
-This project presented unique technical challenges:
-- Managing complex asset relationships while maintaining performance
-- Creating intuitive navigation through conceptual content
-- Balancing visual richness with load times and responsiveness
+  + 499 HTML pages
+    - `index.html` and `briefings.html`: the briefings list
+    - `briefings/polytechnic/`: 50 briefing articles
+    - `lookbook.html`: the Messenger, the first of the Autumn lookbook's nine archetypes
+    - `shop.html` and `shop/arthistorymuseum/`: 445 print pages
+  - No local assets. Every image, font, and the Framer runtime still load from Framer's CDN, `framerusercontent.com`. The pages render only while Framer keeps serving those files.
 
-Solutions implemented include asset optimization, thoughtful information architecture, and strategic performance enhancements.
+## The Rescue
 
-## Key Takeaways
-This project represents a new frontier in fashion where storytelling meets style evolution. By blending narrative design with technology, we've created an impactful platform that doesn't just showcase collections, but tells their stories.
+This export needed no repair scripts. Three Webflow exports from the same pipeline did. Across the three, 55 Python scripts brought back 1,326 pages:
 
-The sophisticated implementation demonstrates how enterprise-level design solutions can deliver engaging digital experiences without compromising on functionality or scalability. Most importantly, the careful attention to both technical architecture and user interface design results in a platform that's not just powerful, but also a pleasure to explore.
+| Site                                 | Repo            | Scripts | Pages |
+| ------------------------------------ | --------------- | ------- | ----- |
+| 2023 portfolio                       | `webflow-2023`  | 16      | 75    |
+| ArtMovementMuseum store and lookbook | `webflow-store` | 11      | 1,109 |
+| Astrofluenced                        | `astrofluenced` | 28      | 142   |
 
----
+## Run It Locally
 
-*This project was developed as a portfolio piece demonstrating web development, UI/UX design, and content strategy skills. The site features a sophisticated lookbook and conceptual briefings section, demonstrating advanced implementation of modern web technologies.*
+```bash
+python3 -m http.server 8000
+```
+
+Then open `http://localhost:8000/index.html`. It needs a network connection, since every asset loads from Framer's CDN. Locally, open pages by their `.html` names. GitHub Pages also serves them without the extension.
+
+## Status
+
+Archived. This copy keeps the site's last published state.
